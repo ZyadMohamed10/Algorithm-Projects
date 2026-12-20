@@ -1,0 +1,37 @@
+name: Tests
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  unittest:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        lecture:
+          - lecture-2-hybrid-sort
+          - lecture-3-running-median
+          - lecture-4-pass-network
+          - lecture-5-huffman
+          - lecture-6-pathfinding
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install dependencies
+        run: pip install -r requirements.txt
+
+      - name: Run unit tests
+        working-directory: ${{ matrix.lecture }}
+        env:
+          MPLBACKEND: Agg
+        run: python -m unittest
